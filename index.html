@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="hi">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#1769d2"><title>KARON SHOP</title>
+<style>
+:root{--blue:#1769d2;--pink:#f04491;--ink:#172033;--muted:#667085;--bg:#f5f7fb}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,sans-serif;background:var(--bg);color:var(--ink)}
+header{background:white;position:sticky;top:0;z-index:5;box-shadow:0 2px 12px #15284a12;padding:12px 4vw}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px}.brand{display:flex;align-items:center;gap:9px;font-weight:900;color:var(--blue);font-size:21px}.logo{width:38px;height:38px;border-radius:12px;background:linear-gradient(135deg,var(--blue),var(--pink));display:grid;place-items:center;color:white;font-size:21px}
+.tag{font-size:10px;color:var(--muted);font-weight:500}.cartbtn,button{border:0;border-radius:12px;padding:10px 14px;background:var(--blue);color:white;font-weight:700;cursor:pointer}
+.search{margin-top:12px;display:flex;gap:8px}.search input{flex:1;padding:12px;border:1px solid #e0e5ee;border-radius:12px;font-size:15px}
+main{max-width:1050px;margin:auto;padding:16px 4vw 90px}.hero{background:linear-gradient(115deg,#1769d2,#6b8ff0 60%,#f04491);border-radius:20px;padding:22px;color:white;min-height:145px;display:flex;align-items:center;justify-content:space-between;gap:12px}.hero h1{margin:0 0 6px;font-size:25px}.hero p{margin:0;opacity:.95}.hero .emoji{font-size:54px}
+h2{font-size:18px;margin:22px 0 12px}.cats{display:flex;gap:9px;overflow:auto;padding-bottom:4px}.cat{white-space:nowrap;background:white;border:1px solid #e7eaf1;border-radius:30px;padding:9px 13px;font-size:13px;cursor:pointer}.cat.active{background:#eaf2ff;border-color:var(--blue);color:var(--blue);font-weight:700}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.product{background:white;border-radius:16px;overflow:hidden;box-shadow:0 3px 14px #1720330b}.pic{height:125px;background:linear-gradient(135deg,#eaf2ff,#ffeaf4);display:grid;place-items:center;font-size:48px}.info{padding:11px}.name{font-weight:700;font-size:14px}.price{margin:6px 0;font-weight:800;color:var(--blue)}.small{font-size:11px;color:var(--muted)}.product button{width:100%;margin-top:9px;padding:9px}
+.panel{display:none;background:white;border-radius:18px;padding:16px;margin-top:16px}.panel.show{display:block}.line{display:flex;justify-content:space-between;gap:10px;padding:9px 0;border-bottom:1px solid #edf0f5}.field{width:100%;padding:11px;border:1px solid #dce2ec;border-radius:10px;margin:6px 0 10px;font:inherit}.actions{display:flex;gap:8px;flex-wrap:wrap}.secondary{background:#edf3ff;color:var(--blue)}.pink{background:var(--pink)}
+nav{position:fixed;bottom:0;left:0;right:0;background:white;border-top:1px solid #e8ebf2;display:flex;justify-content:space-around;padding:9px 3px calc(9px + env(safe-area-inset-bottom));z-index:6}
+nav button{background:transparent;color:#5b6474;padding:7px 10px;font-size:12px}nav button.active{color:var(--blue);background:#eef4ff}
+.notice{font-size:12px;color:var(--muted);line-height:1.5}.empty{text-align:center;padding:22px;color:var(--muted)}
+@media(min-width:650px){.grid{grid-template-columns:repeat(4,minmax(0,1fr))}.pic{height:150px}.hero h1{font-size:32px}}
+</style></head>
+<body>
+<header><div class="top"><div class="brand"><div class="logo">K</div><div>KARON SHOP<div class="tag">Your Shopping, Your Happiness.</div></div></div><button class="cartbtn" onclick="show('cart')">🛒 <span id="count">0</span></button></div>
+<div class="search"><input id="search" placeholder="सामान खोजें... जैसे शर्ट, जूते" oninput="render()"><button onclick="render()">खोजें</button></div></header>
+<main>
+<section id="home">
+<div class="hero"><div><h1>आपके गाँव की अपनी दुकान!</h1><p>पसंद का सामान, आपके घर तक।</p><p style="margin-top:12px;font-weight:700">KARON SHOP</p></div><div class="emoji">🛍️</div></div>
+<h2>कैटेगरी</h2><div class="cats" id="cats"></div>
+<h2 id="productHeading">लोकप्रिय सामान</h2><div class="grid" id="products"></div>
+</section>
+<section id="cart" class="panel"><h2>आपका Cart</h2><div id="cartItems"></div><h3 id="total">कुल: ₹0</h3><h2>ऑर्डर की जानकारी</h2><input class="field" id="custName" placeholder="आपका नाम"><input class="field" id="custPhone" inputmode="numeric" placeholder="मोबाइल नंबर"><textarea class="field" id="custAddress" placeholder="पूरा पता / गाँव" rows="3"></textarea><button onclick="placeOrder()">ऑर्डर WhatsApp पर भेजें</button><p class="notice">WhatsApp ऑर्डर भेजने के लिए दुकान का WhatsApp नंबर सेट करना होगा। अभी यह डेमो नंबर के बिना तैयार है।</p></section>
+<section id="profile" class="panel"><h2>मेरा अकाउंट</h2><p>बिना लॉगिन सामान देख सकते हैं। ऑर्डर के समय नाम, मोबाइल और पता भरें।</p><p class="notice">KARON SHOP · Founded by Chhotu Kumar Rawani</p><button class="secondary" onclick="show('admin')">Admin Panel खोलें</button></section>
+<section id="admin" class="panel"><h2>दुकान Admin Panel</h2><p class="notice">यह शुरुआती लोकल डेमो है। इसमें जोड़े गए प्रोडक्ट इसी ब्राउज़र में सेव होंगे। असली सुरक्षित Admin Login और ऑनलाइन डेटाबेस बाद में जोड़ना होगा।</p><input class="field" id="pname" placeholder="प्रोडक्ट का नाम"><input class="field" id="pprice" type="number" placeholder="कीमत ₹"><select class="field" id="pcat"><option>Men's Fashion</option><option>Women's Fashion</option><option>Kids' Fashion</option><option>Mobile Phones</option><option>Electronics</option><option>Shoes and Footwear</option><option>Beauty and Personal Care</option><option>Home and Kitchen</option><option>Grocery and Daily Needs</option><option>Watches and Accessories</option><option>Bags and Luggage</option><option>Sports and Fitness</option><option>Toys and Baby Products</option><option>Furniture</option><option>Books and Stationery</option><option>Automotive Accessories</option></select><button onclick="addProduct()">प्रोडक्ट जोड़ें</button><h2>आपके प्रोडक्ट</h2><div id="adminList"></div></section>
+</main>
+<nav><button class="active" onclick="show('home',this)">🏠<br>Home</button><button onclick="show('home',this);document.getElementById('cats').scrollIntoView()">▦<br>Categories</button><button onclick="show('cart',this)">🛒<br>Cart</button><button onclick="show('profile',this)">👤<br>Profile</button></nav>
+<script>
+const categories=['सभी','Men\\'s Fashion','Women\\'s Fashion','Kids\\' Fashion','Mobile Phones','Electronics','Shoes and Footwear','Beauty and Personal Care','Home and Kitchen','Grocery and Daily Needs','Watches and Accessories','Bags and Luggage','Sports and Fitness','Toys and Baby Products','Furniture','Books and Stationery','Automotive Accessories'];
+let products=JSON.parse(localStorage.getItem('ks_products')||'null')||[
+{id:1,name:'कॉटन टी-शर्ट',price:249,cat:"Men's Fashion",emoji:'👕'},
+{id:2,name:'महिलाओं का कुर्ता',price:399,cat:"Women's Fashion",emoji:'👗'},
+{id:3,name:'ब्लूटूथ ईयरबड्स',price:599,cat:'Electronics',emoji:'🎧'},
+{id:4,name:'स्पोर्ट्स जूते',price:699,cat:'Shoes and Footwear',emoji:'👟'},
+{id:5,name:'किचन स्टोरेज सेट',price:199,cat:'Home and Kitchen',emoji:'🍱'},
+{id:6,name:'बच्चों का खिलौना',price:149,cat:'Toys and Baby Products',emoji:'🧸'}
+];
+let cart=JSON.parse(localStorage.getItem('ks_cart')||'{}'),active='सभी';
+function save(){localStorage.setItem('ks_products',JSON.stringify(products));localStorage.setItem('ks_cart',JSON.stringify(cart))}
+function renderCats(){document.getElementById('cats').innerHTML=categories.map(c=>`<button class="cat ${active===c?'active':''}" onclick="active=${JSON.stringify(c)};renderCats();render()">${c}</button>`).join('')}
+function render(){renderCats();let q=document.getElementById('search').value.toLowerCase();let list=products.filter(p=>(active==='सभी'||p.cat===active)&&p.name.toLowerCase().includes(q));document.getElementById('products').innerHTML=list.map(p=>`<article class="product"><div class="pic">${p.emoji||'🛍️'}</div><div class="info"><div class="name">${esc(p.name)}</div><div class="price">₹${p.price}</div><div class="small">${esc(p.cat)}</div><button onclick="addCart(${p.id})">कार्ट में डालें</button></div></article>`).join('')||'<div class="empty">कोई सामान नहीं मिला।</div>';document.getElementById('count').textContent=Object.values(cart).reduce((a,b)=>a+b,0);renderCart();renderAdmin()}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function addCart(id){cart[id]=(cart[id]||0)+1;save();render()}
+function renderCart(){let items=Object.entries(cart).filter(([id,n])=>n>0).map(([id,n])=>({p:products.find(p=>p.id==id),n})).filter(x=>x.p);document.getElementById('cartItems').innerHTML=items.length?items.map(({p,n})=>`<div class="line"><span>${esc(p.name)} × ${n}</span><span>₹${p.price*n} <button class="secondary" onclick="change(${p.id},-1)">−</button> <button class="secondary" onclick="change(${p.id},1)">+</button></span></div>`).join(''):'<div class="empty">आपका कार्ट खाली है।</div>';document.getElementById('total').textContent='कुल: ₹'+items.reduce((s,x)=>s+x.p.price*x.n,0)}
+function change(id,d){cart[id]=Math.max(0,(cart[id]||0)+d);save();render()}
+function show(id,btn){document.querySelectorAll('main>section').forEach(s=>s.style.display='none');let el=document.getElementById(id);el.style.display=id==='home'?'block':'block';el.classList.toggle('show',id!=='home');document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));if(btn)btn.classList.add('active');if(id==='admin')renderAdmin()}
+function addProduct(){let name=document.getElementById('pname').value.trim(),price=Number(document.getElementById('pprice').value),cat=document.getElementById('pcat').value;if(!name||price<=0){alert('प्रोडक्ट का नाम और सही कीमत भरें।');return}products.push({id:Date.now(),name,price,cat,emoji:'🛍️'});save();document.getElementById('pname').value='';document.getElementById('pprice').value='';render();renderAdmin();alert('प्रोडक्ट जोड़ दिया गया।')}
+function renderAdmin(){let a=document.getElementById('adminList');if(a)a.innerHTML=products.map(p=>`<div class="line">${esc(p.name)} — ₹${p.price}<button class="pink" onclick="delProduct(${p.id})">हटाएँ</button></div>`).join('')}
+function delProduct(id){products=products.filter(p=>p.id!==id);delete cart[id];save();render()}
+function placeOrder(){let name=document.getElementById('custName').value.trim(),phone=document.getElementById('custPhone').value.trim(),address=document.getElementById('custAddress').value.trim();if(!Object.keys(cart).length){alert('पहले कार्ट में सामान जोड़ें।');return}if(!name||!phone||!address){alert('नाम, मोबाइल नंबर और पता भरें।');return}alert('ऑर्डर फॉर्म तैयार है। WhatsApp नंबर सेट करने के बाद ऑर्डर भेजने की सुविधा सक्रिय होगी। अभी अपना ऑर्डर विवरण सुरक्षित रखें।')}
+render();show('home');
+</script></body></html>
