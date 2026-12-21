@@ -25,16 +25,18 @@ jobs:
     - name: Build with Gradle
       run: ./gradlew build
       
-name: Android CI
 
-on:
+
+
+  
+  
   push:
     branches: [ "main" ]
-  pull_request:
-    branches: [ "main" ]
 
-jobs:
-  build:
+    branches: [ "m
+
+
+  
     runs-on: ubuntu-latest
 
     steps:
@@ -57,4 +59,7 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: Android-APK
-          path: app/build/outputs/apk/debug/*.apk
+          path: app/build/outputs/apk/debug/*
+
+
+  
